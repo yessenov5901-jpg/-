@@ -23,12 +23,13 @@ def env(n,a,r):
     if R: e[-R:]*=np.linspace(1,0,R)**2
     return e
 # drone bed 46 s: detuned low saws + filtered noise wind, slow swell
-T=t(46); L=len(T)
+DL=float(sys.argv[2]) if len(sys.argv)>2 else 46
+T=t(DL); L=len(T)
 d=np.zeros(L)
 for f,ph in [(43.65,0),(43.9,1),(65.4,2),(87.3,.5),(92.5,1.7)]:
     d+=np.sin(2*np.pi*f*T+ph)*(0.5 if f<70 else 0.25)
 d+= bpf(rng.standard_normal(L),200,900)*0.6*(0.5+0.5*np.sin(2*np.pi*T/9))
-d*=0.55+0.45*np.clip(T/40,0,1)
+d*=0.55+0.45*np.clip(T/(DL*0.85),0,1)
 d*=env(L,2.0,3.0)
 R=d.copy(); R[1200:]=d[:-1200]
 save('drone.wav',np.stack([d,R],1),0.6)
@@ -83,4 +84,22 @@ save('sting.wav',sg,0.55)
 x=t(3.0); n=len(x); rs=bpf(rng.standard_normal(n),400,6000)*(x/3)**2
 rs+=np.sin(2*np.pi*(80+220*(x/3)**2)*x)*(x/3)**2
 save('riser.wav',rs*env(n,0,0.05),0.6)
+# creak: slow stick-slip friction
+x=t(1.6); n=len(x); f0=180+60*np.sin(2*np.pi*0.7*x)
+ph=np.cumsum(2*np.pi*f0/SR); ck=np.sign(np.sin(ph))*(0.5+0.5*np.sin(2*np.pi*23*x))
+ck=bpf(ck,300,3500)*env(n,0.1,0.4)
+save('creak.wav',ck,0.6)
+# footsteps x4
+x=t(2.0); st=np.zeros(len(x))
+for k in range(4):
+    i=int(k*0.48*SR); kk=t(0.18); s1=lpf(rng.standard_normal(len(kk)),900)*np.exp(-kk*30)+np.sin(2*np.pi*70*kk)*np.exp(-kk*25)
+    st[i:i+len(s1)]+=s1[:len(st)-i]
+save('steps.wav',st,0.7)
+# click (flashlight)
+x=t(0.08); save('click.wav',bpf(rng.standard_normal(len(x)),2000,8000)*np.exp(-x*120),0.6)
+# fridge hum
+x=t(5.0); hm=(np.sin(2*np.pi*50*x)+0.5*np.sin(2*np.pi*100*x)+0.2*np.sin(2*np.pi*150*x))*env(len(x),0.3,0.5)
+save('hum.wav',hm,0.4)
+# pop (caption)
+x=t(0.12); save('pop.wav',np.sin(2*np.pi*(600+900*np.exp(-x*40))*x)*np.exp(-x*35),0.5)
 print('ok')

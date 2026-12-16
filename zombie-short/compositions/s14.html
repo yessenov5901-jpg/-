@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1230; font-family: "MontK", sans-serif; }
+    .cam { position: absolute; inset: 0; }
+    .chr { position: absolute; }
+    .cap { position: absolute; left: 120px; width: 768px; top: 1090px; text-align: center; font-weight: 900; font-size: 62px; line-height: 1.08; text-transform: uppercase;
+      color: #fff; z-index: 40; opacity: 0;
+      text-shadow: 5px 5px 0 #000, -5px 5px 0 #000, 5px -5px 0 #000, -5px -5px 0 #000, 0 6px 0 #000, 0 -6px 0 #000, 6px 0 0 #000, -6px 0 0 #000, 0 10px 24px rgba(0,0,0,0.6); }
+    .tag { position: absolute; left: 120px; width: 768px; top: 300px; text-align: center; font-weight: 900; font-size: 54px; color: #fff; z-index: 40; letter-spacing: 0.04em;
+      text-shadow: 4px 4px 0 #000, -4px 4px 0 #000, 4px -4px 0 #000, -4px -4px 0 #000; }
+
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920">
+    <div id="s14-cam" class="cam" data-layout-allow-overflow>
+      <div style="position:absolute;inset:0;background:#06060a" data-layout-ignore></div>
+      <svg id="s14-eyes" viewBox="0 0 1080 400" style="position:absolute;left:0;top:1340px;width:1080px;height:400px" data-layout-ignore>
+        <g id="s14-e1"><circle cx="330" cy="150" r="40" fill="#fff"/><circle cx="450" cy="150" r="40" fill="#fff"/><circle cx="335" cy="152" r="15" fill="#111"/><circle cx="455" cy="152" r="15" fill="#111"/></g>
+        <g id="s14-e2"><circle cx="630" cy="150" r="40" fill="#fff"/><circle cx="750" cy="150" r="40" fill="#fff"/><circle cx="628" cy="152" r="7" fill="#c1121f"/><circle cx="748" cy="152" r="7" fill="#c1121f"/></g>
+      </svg>
+      <div id="s14-q" style="position:absolute;left:120px;width:768px;top:420px;text-align:center;font-weight:900;font-size:80px;line-height:1.08;color:#fff;text-transform:uppercase">Сен оның<br><span style="font-family:'OswK';font-size:230px;color:#ff2b36;line-height:1">КІМ</span><br>екенін білгің<br>келе ме?</div>
+      <div id="s14-cta" style="position:absolute;left:120px;width:768px;top:1180px;text-align:center;font-weight:900;font-size:52px;color:#ffd84a">ПІКІРГЕ ЖАЗ ↓</div>
+    </div>
+
+  </div>
+  <script>
+    const S = "s14";
+    const tl = gsap.timeline({ paused: true });
+    const P = (s) => S + "-" + s;
+    function mouth(id, shape, t) { ["n","o","s","f","w","c"].forEach((m) => tl.set("#" + id + "-m-" + m, { opacity: m === shape ? 1 : 0 }, t)); }
+    function talk(id, t0, t1, end) { let k = 0; for (let t = t0; t < t1 - 0.05; t += 0.14) { mouth(id, k % 2 ? "n" : "o", t); k++; } mouth(id, end || "n", t1); }
+    function blink(id, t) { tl.to("#" + id + "-eyes", { scaleY: 0.08, duration: 0.06, yoyo: true, repeat: 1, ease: "none" }, t); }
+    function look(id, dx, dy, t, d) { tl.to(["#" + id + "-pl", "#" + id + "-pr"], { x: dx, y: dy, duration: d || 0.22, ease: "power2.out" }, t); }
+    function brows(id, mode, t) {
+      const m = { calm: [0, 0, 0, 0], fear: [-14, -18, 14, -18], angry: [16, 6, -16, 6], sad: [-16, -6, 16, -6] }[mode];
+      tl.to("#" + id + "-bl", { rotation: m[0], y: m[1], svgOrigin: "149 201", duration: 0.2 }, t);
+      tl.to("#" + id + "-br", { rotation: m[2], y: m[3], svgOrigin: "251 201", duration: 0.2 }, t);
+    }
+    function arm(id, side, rot, t, d) { tl.to("#" + id + "-arm-" + side, { rotation: rot, svgOrigin: side === "r" ? "296 450" : "104 450", duration: d || 0.3, ease: "power2.out" }, t); }
+    function breathe(id, dur) { tl.fromTo("#" + id + "-body", { scaleY: 1 }, { scaleY: 1.012, svgOrigin: "200 720", duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor(dur / 1.1)) }, 0); }
+    function shake(sel, t, n, a) { tl.fromTo(sel, { x: -(a || 10) }, { x: a || 10, duration: 0.04, ease: "none", yoyo: true, repeat: n || 7, immediateRender: false }, t); tl.to(sel, { x: 0, duration: 0.04 }, t + 0.04 * ((n || 7) + 1)); }
+    function tremble(id, t0, t1) { tl.fromTo("#" + id, { x: -3 }, { x: 3, duration: 0.05, ease: "none", yoyo: true, repeat: Math.floor((t1 - t0) / 0.05), immediateRender: false }, t0); }
+    function cap(id, t0, d) {
+      if (t0 <= 0.01) { tl.set("#" + id, { opacity: 1, scale: 1 }, 0); tl.to("#" + id, { opacity: 0, duration: 0.08, ease: "none" }, t0 + d - 0.08); return; }
+      tl.fromTo("#" + id, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.5)" }, t0);
+      tl.to("#" + id, { opacity: 0, duration: 0.08, ease: "none" }, t0 + d - 0.08);
+    }
+
+    tl.fromTo("#s14-q", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 0.3);
+    shake("#s14-cam", 0.6, 7, 10);
+    tl.fromTo("#s14-cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 2.6);
+    tl.fromTo("#s14-eyes", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.2);
+    tl.to("#s14-e1", { scaleY: 0.1, transformOrigin: "50% 37%", duration: 0.06, yoyo: true, repeat: 1 }, 3.4);
+    tl.fromTo("#s14-cam", { scale: 1 }, { scale: 1.04, duration: 6, ease: "sine.out", immediateRender: false }, 0.5);
+
+    window.__timelines["s14"] = tl;
+  </script>
+</template>

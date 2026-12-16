@@ -1,0 +1,908 @@
+{
+"b01": [
+{
+"text": "Түнгі",
+"type": "word",
+"start": 0,
+"end": 0.28
+},
+{
+"text": "сағат",
+"type": "word",
+"start": 0.32,
+"end": 0.8
+},
+{
+"text": "үш.",
+"type": "word",
+"start": 0.88,
+"end": 1.4
+},
+{
+"text": "Інің",
+"type": "word",
+"start": 1.6,
+"end": 1.84
+},
+{
+"text": "сені",
+"type": "word",
+"start": 1.92,
+"end": 2.24
+},
+{
+"text": "оятып",
+"type": "word",
+"start": 2.36,
+"end": 2.68
+},
+{
+"text": "жібереді.",
+"type": "word",
+"start": 2.72,
+"end": 3.52
+}
+],
+"b02": [
+{
+"text": "[whispering]",
+"type": "word",
+"start": 0,
+"end": 0.144
+},
+{
+"text": "Аға...",
+"type": "word",
+"start": 0.16,
+"end": 1.04
+},
+{
+"text": "көшеде",
+"type": "word",
+"start": 1.08,
+"end": 1.52
+},
+{
+"text": "біреу",
+"type": "word",
+"start": 1.56,
+"end": 1.84
+},
+{
+"text": "тұр.",
+"type": "word",
+"start": 1.88,
+"end": 2.56
+},
+{
+"text": "Ол",
+"type": "word",
+"start": 2.6,
+"end": 2.72
+},
+{
+"text": "бізге",
+"type": "word",
+"start": 2.8,
+"end": 3.12
+},
+{
+"text": "қарап",
+"type": "word",
+"start": 3.16,
+"end": 3.52
+},
+{
+"text": "тұр.",
+"type": "word",
+"start": 3.547,
+"end": 4.08
+}
+],
+"b05": [
+{
+"text": "Теледидардан",
+"type": "word",
+"start": 0,
+"end": 0.8
+},
+{
+"text": "шұғыл",
+"type": "word",
+"start": 0.88,
+"end": 1.2
+},
+{
+"text": "хабар:",
+"type": "word",
+"start": 1.24,
+"end": 2
+},
+{
+"text": "зомби",
+"type": "word",
+"start": 2.08,
+"end": 2.4
+},
+{
+"text": "вирусы",
+"type": "word",
+"start": 2.48,
+"end": 3.04
+},
+{
+"text": "бүкіл",
+"type": "word",
+"start": 3.08,
+"end": 3.52
+},
+{
+"text": "қалаға",
+"type": "word",
+"start": 3.56,
+"end": 3.92
+},
+{
+"text": "таралды!",
+"type": "word",
+"start": 4,
+"end": 4.72
+}
+],
+"b06": [
+{
+"text": "Інің",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "жылап,",
+"type": "word",
+"start": 0.4,
+"end": 0.92
+},
+{
+"text": "қолыңнан",
+"type": "word",
+"start": 1.04,
+"end": 1.52
+},
+{
+"text": "ұстады.",
+"type": "word",
+"start": 1.56,
+"end": 2.16
+},
+{
+"text": "[scared]",
+"type": "word",
+"start": 2.64,
+"end": 2.704
+},
+{
+"text": "Аға,",
+"type": "word",
+"start": 2.72,
+"end": 3.12
+},
+{
+"text": "бізді",
+"type": "word",
+"start": 3.6,
+"end": 3.92
+},
+{
+"text": "де",
+"type": "word",
+"start": 4,
+"end": 4.08
+},
+{
+"text": "жеп",
+"type": "word",
+"start": 4.133,
+"end": 4.24
+},
+{
+"text": "қоя",
+"type": "word",
+"start": 4.32,
+"end": 4.48
+},
+{
+"text": "ма?",
+"type": "word",
+"start": 4.6,
+"end": 4.8
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 5.44,
+"end": 5.5
+},
+{
+"text": "Жоқ.",
+"type": "word",
+"start": 5.52,
+"end": 6
+},
+{
+"text": "Мен",
+"type": "word",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "сені",
+"type": "word",
+"start": 6.72,
+"end": 7.04
+},
+{
+"text": "ешкімге",
+"type": "word",
+"start": 7.16,
+"end": 7.6
+},
+{
+"text": "бермеймін.",
+"type": "word",
+"start": 7.68,
+"end": 8.4
+}
+],
+"b07": [
+{
+"text": "Сен",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "есікті",
+"type": "word",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "шкафпен",
+"type": "word",
+"start": 0.84,
+"end": 1.28
+},
+{
+"text": "бекіттің.",
+"type": "word",
+"start": 1.333,
+"end": 2.16
+},
+{
+"text": "Екеуің",
+"type": "word",
+"start": 2.24,
+"end": 2.72
+},
+{
+"text": "тып-тыныш",
+"type": "word",
+"start": 2.84,
+"end": 3.4
+},
+{
+"text": "тығылып",
+"type": "word",
+"start": 3.44,
+"end": 3.813
+},
+{
+"text": "отырсыңдар.",
+"type": "word",
+"start": 3.867,
+"end": 4.64
+}
+],
+"b08": [
+{
+"text": "Кешке",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "қарай",
+"type": "word",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "тамақ",
+"type": "word",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "таусылды.",
+"type": "word",
+"start": 1.08,
+"end": 2
+},
+{
+"text": "Інің",
+"type": "word",
+"start": 2.04,
+"end": 2.32
+},
+{
+"text": "ұйықтап",
+"type": "word",
+"start": 2.4,
+"end": 2.8
+},
+{
+"text": "қалды.",
+"type": "word",
+"start": 2.84,
+"end": 3.6
+},
+{
+"text": "Сен",
+"type": "word",
+"start": 3.64,
+"end": 3.92
+},
+{
+"text": "ақырын",
+"type": "word",
+"start": 4,
+"end": 4.4
+},
+{
+"text": "асүйге",
+"type": "word",
+"start": 4.48,
+"end": 4.88
+},
+{
+"text": "бардың.",
+"type": "word",
+"start": 4.96,
+"end": 5.387
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 5.413,
+"end": 5.68
+},
+{
+"text": "Қайтып",
+"type": "word",
+"start": 6.88,
+"end": 7.2
+},
+{
+"text": "келсең...",
+"type": "word",
+"start": 7.24,
+"end": 8.4
+},
+{
+"text": "інің",
+"type": "word",
+"start": 8.44,
+"end": 8.72
+},
+{
+"text": "жоқ.",
+"type": "word",
+"start": 8.8,
+"end": 9.68
+},
+{
+"text": "Есік",
+"type": "word",
+"start": 9.76,
+"end": 10.08
+},
+{
+"text": "ашық",
+"type": "word",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "тұр.",
+"type": "word",
+"start": 10.44,
+"end": 10.88
+}
+],
+"b09": [
+{
+"text": "Сен",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "бүкіл",
+"type": "word",
+"start": 0.4,
+"end": 0.72
+},
+{
+"text": "үйді",
+"type": "word",
+"start": 0.747,
+"end": 0.92
+},
+{
+"text": "іздейсің.",
+"type": "word",
+"start": 0.96,
+"end": 1.76
+},
+{
+"text": "Жауап",
+"type": "word",
+"start": 1.84,
+"end": 2.16
+},
+{
+"text": "жоқ.",
+"type": "word",
+"start": 2.2,
+"end": 2.64
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 2.832,
+"end": 3.408
+},
+{
+"text": "Кенет",
+"type": "word",
+"start": 3.6,
+"end": 3.92
+},
+{
+"text": "шкафтың",
+"type": "word",
+"start": 4.08,
+"end": 4.56
+},
+{
+"text": "есігі",
+"type": "word",
+"start": 4.64,
+"end": 5.04
+},
+{
+"text": "ақырын",
+"type": "word",
+"start": 5.12,
+"end": 5.52
+},
+{
+"text": "ашылды.",
+"type": "word",
+"start": 5.6,
+"end": 6.4
+},
+{
+"text": "Інің",
+"type": "word",
+"start": 6.48,
+"end": 6.72
+},
+{
+"text": "сонда",
+"type": "word",
+"start": 6.8,
+"end": 7.12
+},
+{
+"text": "отыр,",
+"type": "word",
+"start": 7.2,
+"end": 7.68
+},
+{
+"text": "қалшылдап.",
+"type": "word",
+"start": 7.72,
+"end": 8.56
+}
+],
+"b10": [
+{
+"text": "[whispering]",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "Аға...",
+"type": "word",
+"start": 0.24,
+"end": 0.88
+},
+{
+"text": "мен",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "біреуді",
+"type": "word",
+"start": 1.36,
+"end": 1.76
+},
+{
+"text": "көрдім.",
+"type": "word",
+"start": 1.787,
+"end": 2.64
+},
+{
+"text": "Ол",
+"type": "word",
+"start": 2.68,
+"end": 2.8
+},
+{
+"text": "саған",
+"type": "word",
+"start": 2.88,
+"end": 3.2
+},
+{
+"text": "қатты",
+"type": "word",
+"start": 3.28,
+"end": 3.6
+},
+{
+"text": "ұқсайды.",
+"type": "word",
+"start": 3.64,
+"end": 4.4
+}
+],
+"b13": [
+{
+"text": "Артыңнан",
+"type": "word",
+"start": 0,
+"end": 0.64
+},
+{
+"text": "інің",
+"type": "word",
+"start": 0.72,
+"end": 0.96
+},
+{
+"text": "сыбырлады:",
+"type": "word",
+"start": 1.04,
+"end": 2.08
+},
+{
+"text": "[whispering]",
+"type": "word",
+"start": 2.091,
+"end": 2.149
+},
+{
+"text": "Аға...",
+"type": "word",
+"start": 2.16,
+"end": 3.12
+},
+{
+"text": "анау",
+"type": "word",
+"start": 3.24,
+"end": 3.44
+},
+{
+"text": "сен",
+"type": "word",
+"start": 3.52,
+"end": 3.76
+},
+{
+"text": "болсаң...",
+"type": "word",
+"start": 3.84,
+"end": 4.64
+},
+{
+"text": "онда",
+"type": "word",
+"start": 4.72,
+"end": 4.96
+},
+{
+"text": "менің",
+"type": "word",
+"start": 5.04,
+"end": 5.2
+},
+{
+"text": "қасымда",
+"type": "word",
+"start": 5.24,
+"end": 5.68
+},
+{
+"text": "кім",
+"type": "word",
+"start": 5.707,
+"end": 5.84
+},
+{
+"text": "тұр?",
+"type": "word",
+"start": 5.92,
+"end": 6.4
+}
+],
+"b14": [
+{
+"text": "Сен",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "оның",
+"type": "word",
+"start": 0.32,
+"end": 0.64
+},
+{
+"text": "кім",
+"type": "word",
+"start": 0.667,
+"end": 0.8
+},
+{
+"text": "екенін",
+"type": "word",
+"start": 0.88,
+"end": 1.2
+},
+{
+"text": "білгің",
+"type": "word",
+"start": 1.28,
+"end": 1.56
+},
+{
+"text": "келе",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "ме?",
+"type": "word",
+"start": 1.88,
+"end": 2.32
+},
+{
+"text": "Пікірге",
+"type": "word",
+"start": 2.36,
+"end": 2.72
+},
+{
+"text": "жаз.",
+"type": "word",
+"start": 2.8,
+"end": 3.36
+}
+],
+"b11": [
+{
+"text": "Сол",
+"type": "word",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "сәтте",
+"type": "word",
+"start": 0.32,
+"end": 0.72
+},
+{
+"text": "телефоның",
+"type": "word",
+"start": 0.8,
+"end": 1.36
+},
+{
+"text": "дірілдеді.",
+"type": "word",
+"start": 1.387,
+"end": 2.0
+},
+{
+"text": "Интернет",
+"type": "word",
+"start": 2.48,
+"end": 2.96
+},
+{
+"text": "жоқ...",
+"type": "word",
+"start": 3.04,
+"end": 3.84
+},
+{
+"text": "бірақ",
+"type": "word",
+"start": 3.88,
+"end": 4.24
+},
+{
+"text": "хабарлама",
+"type": "word",
+"start": 4.48,
+"end": 5.04
+},
+{
+"text": "келді.",
+"type": "word",
+"start": 5.093,
+"end": 5.52
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 5.56,
+"end": 6.507
+},
+{
+"text": "Біз",
+"type": "word",
+"start": 6.96,
+"end": 7.12
+},
+{
+"text": "сенің",
+"type": "word",
+"start": 7.24,
+"end": 7.52
+},
+{
+"text": "қайда",
+"type": "word",
+"start": 7.56,
+"end": 7.84
+},
+{
+"text": "екеніңді",
+"type": "word",
+"start": 7.92,
+"end": 8.4
+},
+{
+"text": "білеміз.",
+"type": "word",
+"start": 8.427,
+"end": 9.2
+},
+{
+"text": "Терезеге",
+"type": "word",
+"start": 9.253,
+"end": 9.68
+},
+{
+"text": "қара.",
+"type": "word",
+"start": 9.72,
+"end": 10.24
+}
+],
+"b12": [
+{
+"text": "Терезеден",
+"type": "word",
+"start": 0.0,
+"end": 0.56
+},
+{
+"text": "қарасаң,",
+"type": "word",
+"start": 0.6,
+"end": 1.2
+},
+{
+"text": "көшеде",
+"type": "word",
+"start": 1.24,
+"end": 1.76
+},
+{
+"text": "дәл",
+"type": "word",
+"start": 1.8,
+"end": 2.08
+},
+{
+"text": "өзіңдей",
+"type": "word",
+"start": 2.12,
+"end": 2.48
+},
+{
+"text": "адам",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "тұр.",
+"type": "word",
+"start": 2.8,
+"end": 3.44
+},
+{
+"text": "Зомбилер",
+"type": "word",
+"start": 3.52,
+"end": 4.0
+},
+{
+"text": "оған",
+"type": "word",
+"start": 4.04,
+"end": 4.24
+},
+{
+"text": "тиіспейді.",
+"type": "word",
+"start": 4.32,
+"end": 5.28
+},
+{
+"text": "Ол",
+"type": "word",
+"start": 5.32,
+"end": 5.52
+},
+{
+"text": "күлімсіреп,",
+"type": "word",
+"start": 5.56,
+"end": 6.24
+},
+{
+"text": "саған",
+"type": "word",
+"start": 6.32,
+"end": 6.64
+},
+{
+"text": "қол",
+"type": "word",
+"start": 6.68,
+"end": 6.88
+},
+{
+"text": "бұлғайды.",
+"type": "word",
+"start": 6.92,
+"end": 7.68
+}
+]
+}
