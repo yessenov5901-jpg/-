@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "MontK"; src: url("assets/fonts/mont-700.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "MontK"; src: url("assets/fonts/mont-900.woff2") format("woff2"); font-weight: 900; }
+      @font-face { font-family: "OswK"; src: url("assets/fonts/oswald-700.woff2") format("woff2"); font-weight: 700; }
+      :root {
+        --ground: #050608;
+        --ink: #ece7de;
+        --blood: #d3141f;
+        --sick: #8fd16a;
+        --cold: #7f9bb3;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MontK", sans-serif; color: var(--ink); }
+      #grain {
+        position: absolute; inset: -200px; z-index: 50; pointer-events: none; opacity: 0.13; mix-blend-mode: screen;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+      }
+      #vignette {
+        position: absolute; inset: 0; z-index: 51; pointer-events: none;
+        background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%);
+      }
+      #scan {
+        position: absolute; inset: 0; z-index: 52; pointer-events: none; opacity: 0.18;
+        background: repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0 2px, rgba(0,0,0,0) 2px 5px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46" data-width="1080" data-height="1920">
+      <!-- scenes -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="wake" data-composition-id="wake" data-composition-src="compositions/wake.html" data-start="6" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="street" data-composition-id="street" data-composition-src="compositions/street.html" data-start="11" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="news" data-composition-id="news" data-composition-src="compositions/news.html" data-start="16.5" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="door" data-composition-id="door" data-composition-src="compositions/door.html" data-start="21.5" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="msg" data-composition-id="msg" data-composition-src="compositions/msg.html" data-start="26" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="double" data-composition-id="double" data-composition-src="compositions/double.html" data-start="32.5" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="ending" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="40" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- texture overlays (decorative) -->
+      <div id="grain" data-layout-ignore></div>
+      <div id="vignette" data-layout-ignore></div>
+      <div id="scan" data-layout-ignore></div>
+
+      <!-- music bed -->
+      <audio id="bed" class="clip" src="assets/sfx/drone.wav" data-start="0" data-duration="46" data-track-index="10" data-volume="0.55" data-fade-out="2"></audio>
+
+      <!-- sfx lane A -->
+      <audio id="sfx-hook-hit" class="clip" src="assets/sfx/impact.wav" data-start="1.2" data-duration="2.2" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx-hook-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="5.5" data-duration="1" data-track-index="11" data-volume="0.7"></audio>
+      <audio id="sfx-wake-ping" class="clip" src="assets/sfx/ping.wav" data-start="8.2" data-duration="0.9" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx-street-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="10.6" data-duration="1" data-track-index="11" data-volume="0.8"></audio>
+      <audio id="sfx-news-static" class="clip" src="assets/sfx/static.wav" data-start="16.5" data-duration="5" data-track-index="11" data-volume="0.8"></audio>
+      <audio id="sfx-door-lock" class="clip" src="assets/sfx/lock.wav" data-start="21.85" data-duration="0.9" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx-msg-buzz" class="clip" src="assets/sfx/buzz.wav" data-start="26.6" data-duration="1.3" data-track-index="11" data-volume="0.9"></audio>
+      <audio id="sfx-msg-hit" class="clip" src="assets/sfx/impact.wav" data-start="30.3" data-duration="2.2" data-track-index="11" data-volume="0.9"></audio>
+      <audio id="sfx-double-riser" class="clip" src="assets/sfx/riser.wav" data-start="36.4" data-duration="3" data-track-index="11" data-volume="0.8"></audio>
+      <audio id="sfx-end-sting" class="clip" src="assets/sfx/sting.wav" data-start="42.73" data-duration="3" data-track-index="11" data-volume="0.75"></audio>
+
+      <!-- sfx lane B (overlapping) -->
+      <audio id="sfx-street-crowd" class="clip" src="assets/sfx/static.wav" data-start="11.4" data-duration="4.5" data-track-index="12" data-volume="0.25"></audio>
+      <audio id="sfx-news-hit" class="clip" src="assets/sfx/impact.wav" data-start="17.3" data-duration="2.2" data-track-index="12" data-volume="0.7"></audio>
+      <audio id="sfx-door-heart" class="clip" src="assets/sfx/heartbeat.wav" data-start="22" data-duration="4" data-track-index="12" data-volume="1"></audio>
+      <audio id="sfx-msg-ping" class="clip" src="assets/sfx/ping.wav" data-start="28.0" data-duration="0.9" data-track-index="12" data-volume="0.8"></audio>
+      <audio id="sfx-double-heart" class="clip" src="assets/sfx/heartbeat.wav" data-start="33.5" data-duration="4" data-track-index="12" data-volume="0.8"></audio>
+      <audio id="sfx-end-breath" class="clip" src="assets/sfx/breath.wav" data-start="40.0" data-duration="3" data-track-index="12" data-volume="1"></audio>
+      <audio id="sfx-end-hit" class="clip" src="assets/sfx/impact.wav" data-start="42.73" data-duration="2.2" data-track-index="13" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // moving film grain: stepped jumps so it reads as noise, not a pan
+      tl.fromTo("#grain", { x: 0, y: 0 }, { x: 180, y: -140, duration: 46, ease: "steps(552)" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

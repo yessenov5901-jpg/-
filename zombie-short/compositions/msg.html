@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #030304; }
+    #msg-cam { position: absolute; inset: 0; }
+    #msg-glow { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1200px; background: radial-gradient(ellipse at 50% 50%, rgba(140,170,200,0.28), rgba(0,0,0,0) 62%); }
+    #msg-phone { position: absolute; left: 160px; top: 520px; width: 690px; height: 1180px; border-radius: 86px; background: #0e1013; border: 7px solid #262a31; }
+    #msg-screen { position: absolute; inset: 20px; border-radius: 66px; overflow: hidden; background: linear-gradient(180deg, #0f141b, #07090c); }
+    #msg-net { position: absolute; left: 60px; top: 46px; font-weight: 700; font-size: 28px; color: #ff4b53; }
+    #msg-from { position: absolute; left: 0; right: 0; top: 140px; text-align: center; }
+    #msg-avatar { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: #2a2f37; color: #8a96a3; font-weight: 900; font-size: 70px; line-height: 120px; text-align: center; }
+    #msg-name { margin-top: 18px; font-weight: 900; font-size: 40px; color: #e8eef4; }
+    #msg-num { margin-top: 6px; font-weight: 700; font-size: 30px; color: #8a96a3; letter-spacing: 0.06em; }
+    .msg-bub { position: absolute; left: 44px; max-width: 560px; padding: 30px 34px; border-radius: 40px 40px 40px 10px; background: #222831; font-weight: 700; font-size: 46px; line-height: 1.25; color: #f1f3f5; }
+    #msg-b1 { top: 470px; }
+    #msg-b2 { top: 760px; background: #4a0a0e; color: #fff; font-weight: 900; font-size: 58px; border: 3px solid #d3141f; box-shadow: 0 0 50px rgba(211,20,31,0.45); }
+    #msg-typing { position: absolute; left: 44px; top: 470px; padding: 26px 34px; border-radius: 40px 40px 40px 10px; background: #222831; }
+    .msg-dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #9aa6b2; margin: 0 6px; }
+    #msg-cap { position: absolute; left: 120px; top: 300px; width: 768px; text-align: center; font-weight: 700; font-size: 48px; line-height: 1.2; text-transform: uppercase; color: #c9c2b6; }
+    #msg-cap span { color: #d3141f; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="msg" data-width="1080" data-height="1920">
+    <div id="msg-cam" data-layout-allow-overflow>
+      <div id="msg-glow" data-layout-ignore></div>
+      <div id="msg-phone">
+        <div id="msg-screen" data-layout-allow-overflow>
+          <div id="msg-net">✕ ИНТЕРНЕТ ЖОҚ</div>
+          <div id="msg-from">
+            <div id="msg-avatar">?</div>
+            <div id="msg-name">Белгісіз нөмір</div>
+            <div id="msg-num">+7 ••• ••• •• ••</div>
+          </div>
+          <div id="msg-typing"><span class="msg-dot" id="msg-d1"></span><span class="msg-dot" id="msg-d2"></span><span class="msg-dot" id="msg-d3"></span></div>
+          <div id="msg-b1" class="msg-bub">Біз сенің қайда екеніңді білеміз.</div>
+          <div id="msg-b2" class="msg-bub">Терезеге қара.</div>
+        </div>
+      </div>
+    </div>
+    <div id="msg-cap">Интернет жоқ...<br /><span>бірақ хабарлама келді</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // dark, then the screen lights up with the buzz (buzz.wav at 0.6)
+    tl.fromTo("#msg-phone", { opacity: 0.15, filter: "brightness(0.2)" }, { opacity: 1, filter: "brightness(1)", duration: 0.25, ease: "power2.out" }, 0.6);
+    tl.fromTo("#msg-glow", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+    // vibration: two pulses of 0.42 s
+    [0.6, 1.25].forEach((t) => tl.fromTo("#msg-phone", { x: -7, rotation: -0.6 }, { x: 7, rotation: 0.6, duration: 0.035, ease: "none", yoyo: true, repeat: 11, immediateRender: false }, t));
+    tl.fromTo("#msg-cam", { scale: 1 }, { scale: 1.14, y: -60, duration: 6.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#msg-cap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.0);
+    // typing indicator
+    tl.fromTo("#msg-typing", { opacity: 0, scale: 0.6, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.0);
+    ["#msg-d1", "#msg-d2", "#msg-d3"].forEach((d, i) => tl.fromTo(d, { y: 0 }, { y: -10, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.1 + i * 0.12));
+    tl.to("#msg-typing", { opacity: 0, duration: 0.1 }, 2.0);
+    // first message (ping at 1.2 + ~0.0 → align to 1.2 is ok; bubble lands at 2.05)
+    tl.fromTo("#msg-b1", { opacity: 0, y: 40, scale: 0.85, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 2.0);
+    // second message: the hit (impact at 4.3)
+    tl.fromTo("#msg-b2", { opacity: 0, scale: 1.6, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 4.1);
+    tl.fromTo("#msg-cam", { x: 0 }, { x: 12, duration: 0.04, ease: "none", yoyo: true, repeat: 7, immediateRender: false }, 4.3);
+    tl.to("#msg-cap", { opacity: 0, duration: 0.3 }, 4.1);
+    // exit: turn your head — whip up/right
+    tl.to("#msg-cam", { x: 700, filter: "blur(16px)", opacity: 0, duration: 0.45, ease: "power3.in" }, 6.05);
+    window.__timelines["msg"] = tl;
+  </script>
+</template>

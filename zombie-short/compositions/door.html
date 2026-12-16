@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050404; }
+    #door-cam { position: absolute; inset: 0; }
+    #door-wall { position: absolute; inset: 0; background: linear-gradient(90deg, #0d0b0a, #1a1512 50%, #0d0b0a); }
+    #door-panel { position: absolute; left: 190px; top: 260px; width: 700px; height: 1500px; background: linear-gradient(180deg, #2b211b, #1a130f); border: 14px solid #120d0a;
+      box-shadow: inset 0 0 120px rgba(0,0,0,0.8); }
+    .door-inset { position: absolute; left: 70px; right: 70px; border: 8px solid rgba(0,0,0,0.45); box-shadow: inset 0 0 30px rgba(0,0,0,0.6); }
+    #door-gap { position: absolute; left: 190px; top: 1760px; width: 700px; height: 10px; background: rgba(255,190,120,0.6); box-shadow: 0 0 40px rgba(255,170,90,0.7); }
+    #door-plate { position: absolute; left: 600px; top: 860px; width: 150px; height: 120px; border-radius: 12px; background: linear-gradient(180deg, #8d8a84, #4f4c48); }
+    #door-bolt { position: absolute; left: 470px; top: 895px; width: 200px; height: 50px; border-radius: 8px; background: linear-gradient(180deg, #c9c5bd, #6b6862); box-shadow: 0 6px 12px rgba(0,0,0,0.6); }
+    #door-knob { position: absolute; left: 630px; top: 1060px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d6c9a8, #5d533f); }
+    #door-pulse { position: absolute; inset: 0; opacity: 0.35; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0) 40%, rgba(120,0,6,0.85) 100%); }
+    .door-cap { position: absolute; left: 120px; width: 768px; text-align: center; text-transform: uppercase; text-shadow: 0 6px 30px rgba(0,0,0,1); }
+    #door-c1 { top: 330px; font-weight: 900; font-size: 74px; }
+    #door-c2 { top: 1160px; font-weight: 900; font-size: 70px; color: #ece7de; }
+    #door-shh { position: absolute; left: 120px; top: 1420px; width: 768px; text-align: center; font-weight: 700; font-size: 40px; letter-spacing: 0.3em; color: #a99f92; }
+  </style>
+  <div id="root" data-composition-id="door" data-width="1080" data-height="1920">
+    <div id="door-cam" data-layout-allow-overflow><div id="door-beat" style="position:absolute;inset:0">
+      <div id="door-wall"></div>
+      <div id="door-panel"><div class="door-inset" style="top:80px;height:560px"></div><div class="door-inset" style="top:760px;height:640px"></div></div>
+      <div id="door-gap"></div>
+      <div id="door-plate"></div>
+      <div id="door-bolt"></div>
+      <div id="door-knob"></div>
+    </div></div>
+    <div id="door-pulse" data-layout-ignore></div>
+    <div id="door-c1" class="door-cap">Есікті бекіттің.</div>
+    <div id="door-c2" class="door-cap">Тығылып отырсың...</div>
+    <div id="door-shh">ДЫБЫС ШЫҒАРМА</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#door-cam", { scale: 1.25, y: -80 }, { scale: 1.05, y: 0, duration: 4.5, ease: "power2.out" }, 0);
+    // bolt slams home at 0.35 + 0.35 (lock.wav clunk at 0.35 into the file)
+    tl.fromTo("#door-bolt", { x: -140 }, { x: 0, duration: 0.33, ease: "power3.in" }, 0.37);
+    tl.fromTo("#door-cam", { x: 0 }, { x: 10, duration: 0.04, ease: "none", yoyo: true, repeat: 5 }, 0.7);
+    tl.fromTo("#door-c1", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 0.55);
+    // heartbeat pulses: heartbeat.wav starts at 0.5, thumps every 0.95 s
+    [0.5, 1.45, 2.4, 3.35].forEach((t) => {
+      tl.to("#door-pulse", { keyframes: [{ opacity: 0.9, duration: 0.02 }, { opacity: 0.35, duration: 0.58, ease: "power2.out" }] }, t);
+      tl.fromTo("#door-beat", { scale: 1 }, { scale: 1.015, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+    });
+    tl.fromTo("#door-gap", { opacity: 0.7 }, { opacity: 0.2, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+    tl.fromTo("#door-c2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.6);
+    tl.fromTo("#door-shh", { opacity: 0 }, { opacity: 0.85, duration: 0.8, ease: "power2.out" }, 2.6);
+    // exit: light dies
+    tl.to(["#door-cam", "#door-c1", "#door-c2", "#door-shh"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.15);
+    window.__timelines["door"] = tl;
+  </script>
+</template>

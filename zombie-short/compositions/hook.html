@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050608; }
+    #hook-glow { position: absolute; left: -300px; top: 300px; width: 1680px; height: 1400px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(211,20,31,0.55), rgba(211,20,31,0) 60%); }
+    #hook-cam { position: absolute; inset: 0; }
+    .hook-txt { position: absolute; left: 120px; width: 768px; text-align: center; text-transform: uppercase; }
+    #hook-l1 { top: 420px; font-weight: 700; font-size: 60px; letter-spacing: 0.04em; color: #ece7de; line-height: 1.2; }
+    #hook-l2 { top: 640px; font-weight: 900; font-size: 64px; color: #ece7de; line-height: 1.1; }
+    #hook-big { top: 760px; font-family: "OswK", sans-serif; font-weight: 700; font-size: 150px; line-height: 1; color: #e01b26;
+      text-shadow: 0 0 40px rgba(211,20,31,0.6); }
+    #hook-big-ghost { top: 760px; font-family: "OswK", sans-serif; font-weight: 700; font-size: 150px; line-height: 1; color: #8fd16a; opacity: 0; mix-blend-mode: screen; }
+    #hook-l3 { top: 970px; font-weight: 900; font-size: 58px; line-height: 1.1; color: #ece7de; }
+    #hook-q { top: 1110px; font-weight: 700; font-size: 58px; color: #ece7de; letter-spacing: 0.02em; }
+    #hook-q span { color: #d3141f; }
+    .hook-scratch { position: absolute; height: 3px; background: rgba(236,231,222,0.5); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-glow" data-layout-ignore></div>
+    <div id="hook-cam" data-layout-allow-overflow>
+      <div id="hook-l1" class="hook-txt">Егер бір күні<br />оянсаң...</div>
+      <div id="hook-l2" class="hook-txt">бүкіл әлем</div>
+      <div id="hook-big" class="hook-txt">ЗОМБИГЕ</div>
+      <div id="hook-big-ghost" class="hook-txt" data-layout-allow-overlap>ЗОМБИГЕ</div>
+      <div id="hook-l3" class="hook-txt">толып кетсе?</div>
+      <div id="hook-q" class="hook-txt">Не <span>істер</span> едің?</div>
+    </div>
+    <div id="hook-s1" class="hook-scratch" data-layout-ignore style="left:0;top:880px;width:1080px"></div>
+    <div id="hook-s2" class="hook-scratch" data-layout-ignore style="left:0;top:1310px;width:1080px"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // camera: slow creeping push the whole scene
+    tl.fromTo("#hook-cam", { scale: 1.0, y: 0 }, { scale: 1.08, y: -20, duration: 5.5, ease: "sine.inOut" }, 0);
+    // glow breathes like a failing bulb
+    tl.fromTo("#hook-glow", { opacity: 0.35, scale: 0.9 }, { opacity: 0.6, scale: 1.05, duration: 1.2, ease: "sine.inOut" }, 0);
+    tl.to("#hook-glow", { opacity: 1, scale: 1.15, duration: 0.15, ease: "power4.out" }, 1.2);
+    tl.to("#hook-glow", { opacity: 0.5, duration: 1.6, ease: "sine.inOut" }, 1.4);
+    tl.to("#hook-glow", { opacity: 0.15, duration: 0.05, ease: "none" }, 3.1);
+    tl.to("#hook-glow", { opacity: 0.7, duration: 0.05, ease: "none" }, 3.2);
+    tl.to("#hook-glow", { opacity: 0.4, duration: 1.5, ease: "sine.inOut" }, 3.3);
+    // line 1 visible from frame 0 (thumbnail), drifts up and dims
+    tl.fromTo("#hook-l1", { opacity: 1, y: 0 }, { opacity: 0.55, y: -30, duration: 1.4, ease: "power2.inOut" }, 0.8);
+    tl.fromTo("#hook-l2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.75);
+    // slam
+    tl.fromTo("#hook-big", { opacity: 0, scale: 2.6, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.in" }, 0.98);
+    tl.fromTo("#hook-cam", { x: 0 }, { x: 14, duration: 0.04, ease: "none", yoyo: true, repeat: 7 }, 1.2);
+    // glitch ghost
+    [1.25, 2.4, 3.15].forEach((t, i) => {
+      tl.to("#hook-big-ghost", { keyframes: [{ opacity: 0.85, x: -18 + i * 6, skewX: 8, duration: 0.01 }, { opacity: 0, x: 22, skewX: 0, duration: 0.15, ease: "steps(3)" }] }, t);
+      tl.to("#hook-big", { keyframes: [{ x: 10, duration: 0.01 }, { x: 0, duration: 0.15, ease: "steps(3)" }] }, t);
+    });
+    tl.fromTo("#hook-l3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.6);
+    tl.fromTo("#hook-s1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.2);
+    tl.fromTo("#hook-s2", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 3.6);
+    tl.fromTo("#hook-q", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 3.5);
+    // exit: everything sucked into black
+    tl.to("#hook-cam", { opacity: 0, scale: 1.25, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, 5.5);
+    tl.to("#hook-glow", { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.5);
+    tl.to(["#hook-s1", "#hook-s2"], { opacity: 0, duration: 0.3 }, 5.5);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

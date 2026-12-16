@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #040507; }
+    #dbl-world { position: absolute; inset: -60px; }
+    #dbl-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #06080c 0%, #0c1117 45%, #07090b 70%, #030304 100%); }
+    #dbl-houses { position: absolute; left: 0; top: 620px; width: 1200px; height: 500px; }
+    #dbl-ground { position: absolute; left: 0; right: 0; top: 1080px; bottom: 0; background: linear-gradient(180deg, #0b0d10, #020203); }
+    #dbl-pole { position: absolute; left: 700px; top: 520px; width: 18px; height: 1000px; background: #050506; }
+    #dbl-arm { position: absolute; left: 560px; top: 520px; width: 158px; height: 14px; background: #050506; }
+    #dbl-lamp { position: absolute; left: 540px; top: 526px; width: 70px; height: 24px; border-radius: 0 0 30px 30px; background: #f3e2b0; box-shadow: 0 0 60px 20px rgba(243,226,176,0.6); }
+    #dbl-cone { position: absolute; left: 300px; top: 540px; width: 560px; height: 1000px;
+      background: linear-gradient(180deg, rgba(243,226,176,0.35), rgba(243,226,176,0.08) 80%, rgba(243,226,176,0) 100%);
+      clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+    #dbl-pool { position: absolute; left: 260px; top: 1400px; width: 640px; height: 160px; border-radius: 50%; background: radial-gradient(ellipse, rgba(243,226,176,0.35), rgba(243,226,176,0) 70%); }
+    #dbl-man { position: absolute; left: 470px; top: 1040px; width: 220px; height: 440px; }
+    #dbl-man svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .dbl-z { position: absolute; width: 170px; height: 330px; }
+    .dbl-z svg { display: block; width: 100%; height: 100%; }
+    #dbl-frame { position: absolute; inset: 0; pointer-events: none; }
+    .dbl-bar { position: absolute; background: #08080a; box-shadow: 0 0 30px rgba(0,0,0,0.9); }
+    #dbl-fog { position: absolute; left: -100px; top: 1250px; width: 1400px; height: 400px; background: radial-gradient(ellipse 50% 40% at 50% 50%, rgba(120,140,160,0.25), rgba(0,0,0,0) 70%); }
+    .dbl-cap { position: absolute; left: 120px; width: 768px; text-align: center; text-transform: uppercase; text-shadow: 0 6px 30px rgba(0,0,0,1); }
+    #dbl-c1 { top: 300px; font-weight: 700; font-size: 50px; line-height: 1.2; }
+    #dbl-c1 span { color: #d3141f; font-weight: 900; }
+    #dbl-c2 { top: 300px; font-weight: 900; font-size: 60px; line-height: 1.1; }
+    #dbl-c3 { top: 540px; font-weight: 900; font-size: 54px; color: #8fd16a; }
+  </style>
+  <div id="root" data-composition-id="double" data-width="1080" data-height="1920">
+    <div id="dbl-world" data-layout-ignore>
+      <div id="dbl-sky"></div>
+      <svg id="dbl-houses" viewBox="0 0 1200 500" preserveAspectRatio="none">
+        <path fill="#0a0b0e" d="M0 500 V260 l120 -90 l120 90 V500z M260 500 V300 h220 V500z M500 500 V220 l140 -110 l140 110 V500z M800 500 V280 h170 V500z M990 500 V240 l110 -80 l100 80 V500z"/>
+        <rect x="560" y="300" width="40" height="50" fill="#3a2a12" opacity="0.6"/>
+      </svg>
+      <div id="dbl-ground"></div>
+      <div id="dbl-cone"></div>
+      <div id="dbl-pool"></div>
+      <div id="dbl-pole"></div><div id="dbl-arm"></div><div id="dbl-lamp"></div>
+      <!-- zombies shamble past him, left to right, never touching -->
+      <div id="dbl-z1" class="dbl-z" style="left:0;top:1080px"><svg viewBox="0 0 110 210"><g fill="#121a10"><circle cx="48" cy="26" r="17"/><path d="M34 44 L66 46 L70 120 L38 122Z"/><path d="M60 52 L106 64 L104 74 L62 66Z"/><path d="M40 54 L96 80 L92 88 L38 66Z"/><path d="M40 118 L30 206 L42 206 L54 124Z"/><path d="M56 118 L72 206 L84 204 L68 120Z"/></g></svg></div>
+      <div id="dbl-z2" class="dbl-z" style="left:0;top:1160px;width:200px;height:390px"><svg viewBox="0 0 110 210"><g fill="#0d130b"><circle cx="48" cy="26" r="17"/><path d="M34 44 L66 46 L70 120 L38 122Z"/><path d="M60 52 L106 64 L104 74 L62 66Z"/><path d="M40 54 L96 80 L92 88 L38 66Z"/><path d="M40 118 L30 206 L42 206 L54 124Z"/><path d="M56 118 L72 206 L84 204 L68 120Z"/></g></svg></div>
+      <!-- the double: same hoodie as "you" -->
+      <div id="dbl-man">
+        <svg viewBox="0 0 110 220">
+          <g fill="#101216">
+            <path d="M30 30 Q55 -4 80 30 L82 62 Q55 74 28 62Z"/>
+            <path d="M26 60 L84 60 L90 140 L20 140Z"/>
+            <path d="M28 138 L24 216 L48 216 L52 142Z"/><path d="M58 142 L62 216 L86 216 L82 138Z"/>
+            <path d="M26 66 L12 132 L24 134 L36 76Z"/>
+          </g>
+          <ellipse cx="55" cy="42" rx="17" ry="20" fill="#26221d"/>
+          <circle cx="48" cy="38" r="2.2" fill="#e8e2d0"/><circle cx="62" cy="38" r="2.2" fill="#e8e2d0"/>
+          <path id="dbl-smile" d="M45 48 Q55 58 65 48" stroke="#f4efe2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <g id="dbl-wave"><path d="M82 66 L96 66 L108 4 L98 0Z" fill="#101216"/><circle cx="104" cy="0" r="7" fill="#26221d"/></g>
+        </svg>
+      </div>
+      <div id="dbl-fog"></div>
+    </div>
+    <div id="dbl-frame" data-layout-ignore>
+      <div class="dbl-bar" style="left:0;top:0;width:60px;height:1920px"></div>
+      <div class="dbl-bar" style="right:0;top:0;width:60px;height:1920px"></div>
+      <div class="dbl-bar" style="left:0;top:0;width:1080px;height:110px"></div>
+      <div class="dbl-bar" style="left:0;bottom:0;width:1080px;height:120px"></div>
+    </div>
+    <div id="dbl-c1" class="dbl-cap">Көшеде саған <span>қатты ұқсайтын</span><br />адам тұр</div>
+    <div id="dbl-c3" class="dbl-cap">Зомбилер оған тиіспейді</div>
+    <div id="dbl-c2" class="dbl-cap">Ол күлімсіреп,<br />қол бұлғайды...</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // whip in from the left (msg exits right)
+    tl.fromTo("#dbl-world", { x: -600, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#dbl-frame", { x: -700 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+    // slow dread push-in toward the double
+    tl.fromTo("#dbl-world", { scale: 1, transformOrigin: "52% 62%" }, { scale: 1.55, duration: 6.4, ease: "power1.inOut", immediateRender: false }, 0.5);
+    tl.fromTo("#dbl-fog", { x: -80 }, { x: 120, duration: 7.5, ease: "none" }, 0);
+    // lamp flicker
+    [[1.0, 0.25], [1.08, 1], [3.9, 0.3], [3.98, 1], [4.05, 0.4], [4.12, 1]].forEach(([t, o]) => {
+      tl.to(["#dbl-cone", "#dbl-pool", "#dbl-lamp"], { opacity: o, duration: 0.03, ease: "none" }, t);
+    });
+    // zombies shamble across, with a lurching bob
+    tl.fromTo("#dbl-z1", { x: -200 }, { x: 1200, duration: 6.5, ease: "none" }, 0.3);
+    tl.fromTo("#dbl-z1 svg", { rotation: -4 }, { rotation: 4, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0.3);
+    tl.fromTo("#dbl-z2", { x: -320 }, { x: 1240, duration: 4.6, ease: "none" }, 1.6);
+    tl.fromTo("#dbl-z2 svg", { rotation: 3 }, { rotation: -4, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.6);
+    // the double: still, then waves; smile widens
+    tl.fromTo("#dbl-wave", { rotation: -6, transformOrigin: "84px 66px" }, { rotation: 14, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.6);
+    tl.fromTo("#dbl-smile", { attr: { d: "M47 50 Q55 52 63 50" } }, { attr: { d: "M43 47 Q55 62 67 47" }, duration: 1.2, ease: "power2.inOut" }, 3.2);
+    tl.fromTo("#dbl-man", { y: 0 }, { y: -4, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+    // captions
+    tl.fromTo("#dbl-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.6);
+    tl.fromTo("#dbl-c3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 2.3);
+    tl.to(["#dbl-c1", "#dbl-c3"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 4.5);
+    tl.fromTo("#dbl-c2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.0);
+    // exit: lamp dies, black
+    tl.to(["#dbl-cone", "#dbl-pool", "#dbl-lamp"], { opacity: 0, duration: 0.04, ease: "none" }, 6.9);
+    tl.to(["#dbl-world", "#dbl-c2", "#dbl-frame"], { opacity: 0, duration: 0.12, ease: "none" }, 7.2);
+    window.__timelines["double"] = tl;
+  </script>
+</template>
