@@ -11,16 +11,20 @@ def _dur(p):
                                  '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 
 
+PART = os.environ.get('PART', '1')
+SCRIPT, VDIR = ('script.json', 'voice') if PART == '1' else (f'script{PART}.json', f'voice{PART}')
+
+
 def build():
-    S = json.load(open(os.path.join(ROOT, 'script.json')))
+    S = json.load(open(os.path.join(ROOT, SCRIPT)))
     scenes, cur = [], 0.0
     for i, (k, _) in enumerate(S):
-        base = os.path.join(ROOT, 'voice', f'{i:02d}_{k}.mp3')
+        base = os.path.join(ROOT, VDIR, f'{i:02d}_{k}.mp3')
         vd = _dur(base)
         words = [w for w in json.load(open(base + '.json')) if w['t'] == 'WordBoundary']
         T = LEAD + vd + TAIL + (END_EXTRA if i == len(S) - 1 else 0)
         scenes.append(dict(key=k, start=cur, dur=T, voice=base, vstart=cur + LEAD,
-                           words=[dict(w=w['w'], s=w['s'] + LEAD, e=w['e'] + LEAD) for w in words]))
+                           words=[dict(w=w['w'], s=w['s'] + LEAD, e=w['e'] + LEAD, k=w.get('k', 'n')) for w in words]))
         cur += T
     return scenes, cur
 

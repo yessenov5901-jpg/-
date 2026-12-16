@@ -804,9 +804,10 @@ DRAW = dict(hook=S_hook, wake=S_wake, phone=S_phone, window=S_window, news=S_new
             sms=S_sms, approach=S_approach, twin=S_twin, wave=S_wave, ask=S_ask)
 
 # ----------------------------------------------------------------------------- captions
+SKIP_CAPS = {'ask'}
 CHUNKS = []
 for sc in SCENES:
-    if sc['key'] == 'ask':
+    if sc['key'] in SKIP_CAPS:
         continue
     ws = sc['words']
     cur = []
@@ -816,7 +817,7 @@ for sc in SCENES:
         chars = sum(len(x['w']) + 1 for x in cur)
         if nxt is None or nxt['s'] - w['e'] > 0.22 or len(cur) >= 3 or chars + len(nxt['w']) > 20:
             CHUNKS.append(dict(s=sc['start'] + cur[0]['s'], e=sc['start'] + cur[-1]['e'],
-                               words=[(x['w'].upper(), sc['start'] + x['s']) for x in cur]))
+                               words=[(x['w'].upper(), sc['start'] + x['s'], x.get('k', 'n')) for x in cur]))
             cur = []
 for i, ch in enumerate(CHUNKS):
     nx = CHUNKS[i + 1]['s'] if i + 1 < len(CHUNKS) else ch['e'] + 0.5
@@ -829,19 +830,19 @@ def captions(c, T):
             size = 76
             font(c, size)
             sp = c.text_extents(' ')[4]
-            widths = [c.text_extents(w)[4] for w, _ in ch['words']]
+            widths = [c.text_extents(w[0])[4] for w in ch['words']]
             tot = sum(widths) + sp * (len(widths) - 1)
             if tot > 940:
                 size = 76 * 940 / tot
                 font(c, size)
                 sp = c.text_extents(' ')[4]
-                widths = [c.text_extents(w)[4] for w, _ in ch['words']]
+                widths = [c.text_extents(w[0])[4] for w in ch['words']]
                 tot = sum(widths) + sp * (len(widths) - 1)
             pop = 1 + 0.12 * (1 - ease(seg(T, ch['s'], ch['s'] + 0.12)))
             c.save(); c.translate(540, 1560); c.scale(pop, pop)
             x = -tot / 2
-            for (w, ws), ww in zip(ch['words'], widths):
-                col = '#ffd23f' if T >= ws else '#ffffff'
+            for (w, ws, kd), ww in zip(ch['words'], widths):
+                col = ('#ffd23f' if kd == 'n' else '#86ff5c') if T >= ws else ('#ffffff' if kd == 'n' else '#d8ffd0')
                 text(c, w, x, 0, size, col=col, align='l', sw=17)
                 x += ww + sp
             c.restore()
@@ -862,9 +863,9 @@ def frame(fi):
     DRAW[sc['key']](c, t, sc)
     c.restore()
     c.identity_matrix()
-    if sc['key'] not in ('ask',):
+    if sc['key'] not in SKIP_CAPS:
         captions(c, T)
-    if t < 0.18 and sc['key'] != 'hook':
+    if t < 0.18 and sc is not SCENES[0]:
         tint(c, '#000000', 0.6 * (1 - t / 0.18))
     if T < 0.25:
         tint(c, '#000000', 1 - T / 0.25)
