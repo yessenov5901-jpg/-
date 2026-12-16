@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #040405; }
+    #news-cam { position: absolute; inset: 0; }
+    #news-tv { position: absolute; left: 90px; top: 520px; width: 900px; height: 760px; border-radius: 60px; background: #17161a; border: 10px solid #26242a;
+      box-shadow: 0 0 140px rgba(127,155,179,0.25), 0 40px 100px rgba(0,0,0,0.9); }
+    #news-screen { position: absolute; left: 40px; top: 40px; right: 40px; bottom: 40px; border-radius: 40px; overflow: hidden; background: #1a1e24; }
+    #news-noise { position: absolute; inset: -300px; opacity: 0.9;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' seed='9'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+    #news-roll { position: absolute; left: 0; right: 0; height: 120px; background: rgba(255,255,255,0.12); }
+    #news-badge { position: absolute; left: 40px; top: 50px; padding: 12px 26px; background: #d3141f; font-weight: 900; font-size: 40px; letter-spacing: 0.06em; color: #fff; }
+    #news-live { position: absolute; right: 44px; top: 60px; font-weight: 700; font-size: 32px; color: #fff; }
+    #news-dot { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #d3141f; margin-right: 10px; vertical-align: middle; }
+    #news-head { position: absolute; left: 40px; right: 40px; top: 190px; font-family: "OswK", sans-serif; font-weight: 700; font-size: 80px; line-height: 1.04; color: #fff; text-transform: uppercase; }
+    #news-head span { color: #ff3b44; }
+    #news-ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #d3141f; overflow: hidden; }
+    #news-tick-t { position: absolute; left: 0; top: 16px; white-space: nowrap; font-weight: 900; font-size: 40px; color: #fff; }
+    #news-cap { position: absolute; left: 120px; top: 330px; width: 768px; text-align: center; font-weight: 700; font-size: 54px; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="news" data-width="1080" data-height="1920">
+    <div id="news-cam" data-layout-allow-overflow>
+      <div id="news-tv">
+        <div id="news-screen" data-layout-allow-overflow>
+          <div id="news-badge">ШҰҒЫЛ ХАБАР</div>
+          <div id="news-live" data-layout-ignore><span id="news-dot"></span>ТІКЕЛЕЙ</div>
+          <div id="news-head">Зомби вирусы<br /><span>бүкіл қалаға</span><br />таралды!</div>
+          <div id="news-ticker" data-layout-ignore><div id="news-tick-t">ҮЙДЕН ШЫҚПАҢЫЗДАР • ЕСІКТІ ЖАБЫҢЫЗДАР • ТЕРЕЗЕГЕ ЖАҚЫНДАМАҢЫЗДАР • ҮЙДЕН ШЫҚПАҢЫЗДАР • ЕСІКТІ ЖАБЫҢЫЗДАР •</div></div>
+          <div id="news-noise" data-layout-ignore></div>
+          <div id="news-roll" data-layout-ignore></div>
+        </div>
+      </div>
+    </div>
+    <div id="news-cap">Жаңалықтан...</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#news-cam", { scale: 1.1 }, { scale: 1.0, duration: 5, ease: "sine.out" }, 0);
+    tl.fromTo("#news-cam", { rotation: -1.5 }, { rotation: 1, duration: 5, ease: "sine.inOut" }, 0);
+    // static: jitters (stepped) and clears to reveal the broadcast, then keeps breaking up
+    tl.fromTo("#news-noise", { x: 0, y: 0 }, { x: 200, y: -170, duration: 5, ease: "steps(150)" }, 0);
+    tl.fromTo("#news-noise", { opacity: 1 }, { opacity: 0.18, duration: 0.6, ease: "steps(6)" }, 0.2);
+    tl.to("#news-noise", { opacity: 0.75, duration: 0.08, ease: "none" }, 2.6);
+    tl.to("#news-noise", { opacity: 0.18, duration: 0.2, ease: "steps(3)" }, 2.7);
+    tl.to("#news-noise", { opacity: 0.8, duration: 0.08, ease: "none" }, 4.0);
+    tl.to("#news-noise", { opacity: 0.2, duration: 0.2, ease: "steps(3)" }, 4.1);
+    tl.fromTo("#news-roll", { y: -140 }, { y: 760, duration: 1.6, ease: "none", repeat: 2 }, 0);
+    tl.fromTo("#news-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0.8);
+    tl.fromTo("#news-head", { x: -8 }, { x: 8, duration: 0.05, ease: "none", yoyo: true, repeat: 5 }, 2.6);
+    tl.fromTo("#news-dot", { opacity: 1 }, { opacity: 0.2, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 11 }, 0);
+    tl.fromTo("#news-tick-t", { x: 0 }, { x: -1100, duration: 5, ease: "none" }, 0);
+    tl.fromTo("#news-cap", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+    // exit: CRT collapse to a line
+    tl.to("#news-screen", { scaleY: 0.01, duration: 0.2, ease: "power4.in" }, 4.6);
+    tl.to("#news-screen", { scaleX: 0, duration: 0.12, ease: "power4.in" }, 4.8);
+    tl.to("#news-cap", { opacity: 0, duration: 0.2 }, 4.6);
+    window.__timelines["news"] = tl;
+  </script>
+</template>
